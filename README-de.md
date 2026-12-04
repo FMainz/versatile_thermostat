@@ -30,18 +30,18 @@ Versatile Thermostat UI Card (Verfügbar auf [Github](https://github.com/jmcolli
 ## Release 11.0
 
 - **Auto TPI neu geschrieben** (siehe [Auto TPI](documentation/de/feature-autotpi.md)):
-  - Kint wird über Aufheizfenster gelernt, die nach der Anstiegsgeschwindigkeit bemessen sind, hin zu einer Zielgeschwindigkeit, die durch die **Aufheizzeit** des Heizkörpers festgelegt wird. Verrauschte Sensoren oder Schritte von 0,1 °C treiben Kint nicht mehr nach unten.
-  - Kext wird gelernt, sobald der Raum nahe am Sollwert stabil ist, als gewichteter Mittelwert. Das kontinuierliche Kext behält eine feste Glättung und wird sofort von der Regelung verwendet.
+  - Kint wird über ein Aufheizfenster angelernt, das erfolgt über die gemessene Anstiegsgeschwindigkeit, hin zu einer Zielgeschwindigkeit, damit wird die **Aufheizzeit** des Heizkörpers festgelegt. Verrauschte Sensoren oder Schritte von 0,1 °C senken den Kint nicht mehr ab.
+  - Kext wird angelernt, sobald der Raum nahe am Sollwert stabil ist, als gewichteter Mittelwert. Das kontinuierliche Kext behält eine feste Glättung und wird sofort von der Regelung verwendet.
   - Die Konfiguration behält nur die Aufheizzeit und das kontinuierliche Kext. Heizleistung, Bootstrap, Lernart, erweiterte Parameter, Aggressivität und Abkühlzeit entfallen.
-  - Früher gelernte Koeffizienten können falsch sein: eine Reparatur fordert eine neue Lernphase an. Die Aktion `auto_tpi_calibrate_capacity` entfällt.
+  - Sollte ein früher gelernter Koeffizienten falsch sein: wird für eine Reparatur eine neue Lernphase benötigt. Die Aktion `auto_tpi_calibrate_capacity` entfällt.
 - **TPI-Schwellen**: Die obere und untere Schwelle wirken als Hysterese allein auf die Temperatur und hängen nicht mehr von der Temperatursteigung ab.
-- **Funktionen durch Plugins ersetzt**: vier Kernfunktionen werden durch Plugins ersetzt. Die Konfigurationsformulare weisen darauf hin und verweisen auf den Plugin-Katalog; die bestehende Konfiguration funktioniert weiter:
+- **Funktionen durch Plugins ersetzt**: vier Kernfunktionen werden durch Plugins ersetzt. Im Konfigurationsformular steht die Info mit dem Hinweis zum Plugin-Katalog; die bestehende Konfiguration funktioniert weiter:
   - Automatisches Starten/Stoppen, durch [vtherm_auto_start_stop](https://www.versatile-thermostat.org/de/plugins/#jmcollin78/vtherm_auto_start_stop),
   - die Erkennung von Heizungsanomalien, durch [vtherm_heating_failure_detection](https://www.versatile-thermostat.org/de/plugins/#jmcollin78/vtherm_heating_failure_detection),
   - Auto-Fan, durch [vtherm_auto_fan_extended](https://www.versatile-thermostat.org/de/plugins/#jmcollin78/vtherm_auto_fan_extended),
-  - das Folgen der Temperaturänderungen des zugrunde liegenden Geräts (`Follow underlying temp change`), durch [vtherm_follow_device_changes](https://www.versatile-thermostat.org/de/plugins/#jmcollin78/vtherm_follow_device_changes).
-- **Entfernung der ersetzten Funktionen Anfang 2027**: Diese Core-Funktionen verschwinden Anfang 2027. Es ist wichtig, sich darauf vorzubereiten und jetzt auf die Plugins umzusteigen.
-- **VTherm Dashboard erscheint**: [VTherm Dashboard](https://www.versatile-thermostat.org/de/plugins/#bontiv/vtherm_dashboard) fügt dem Seitenmenü von Home Assistant eine Seite für Versatile Thermostat hinzu. Sie vereint die Übersicht der gesamten Installation, eine Detailansicht jedes Thermostats und **deren gesamte Konfiguration an einer Stelle**, mit einer Vorschau der Wirkung der Einstellungen vor dem Speichern. Sie zentralisiert außerdem die Konfiguration aller Plugins des Ökosystems. Ihr Ziel ist, den aktuellen Konfigurationsablauf (ConfigFlow) abzulösen.
+  - das Folgen der Temperaturänderungen des zugeordneten Geräts (`Follow underlying temp change`), durch [vtherm_follow_device_changes](https://www.versatile-thermostat.org/de/plugins/#jmcollin78/vtherm_follow_device_changes).
+- **Entfernung der ersetzten Funktionen Anfang 2027**: Diese Core-Funktionen verschwinden Anfang 2027. Daher ist es wichtig, Vorzubereitungen zu treffen und zeitnah auf die Plugins umzusteigen.
+- **VTherm Dashboard erscheint**: [VTherm Dashboard](https://www.versatile-thermostat.org/de/plugins/#bontiv/vtherm_dashboard) fügt dem Seitenmenü von Home Assistant eine Seite für Versatile Thermostat hinzu. Sie vereint die Übersicht der gesamten Installation, eine Detailansicht jedes Thermostats und **deren gesamte Konfiguration an einer Stelle**, inklusive einer Auswirkungsvorschau der Einstellungen vor dem Speichern. Sie zentralisiert außerdem die Konfiguration aller Plugins des Ökosystems. Ihr Ziel ist, den aktuellen Konfigurationsablauf (ConfigFlow) abzulösen.
 
 ## Release 10.6
 
@@ -56,7 +56,7 @@ Ein großes Dankeschön an alle meine Biersponsoren für ihre Spenden und Ermuti
 
 # Native LLM/MCP-Integration
 
-VTher nutzt die native LLM-Plattform von Home Assistant und stellt seine Werkzeuge über den offiziellen Home-Assistant-MCP-Server bereit. Assistenten können die für Assist freigegebenen VTherms auflisten, ihren Zustand lesen und strukturierte Diagnosen anhand der von VTherm gelieferten Meldungen und Gründe abrufen.
+VTherm nutzt die native LLM-Plattform von Home Assistant und stellt seine Werkzeuge über den offiziellen Home-Assistant-MCP-Server bereit. Assistenten können die für Assist freigegebenen VTherms auflisten, ihren Zustand lesen und strukturierte Diagnosen anhand der von VTherm gelieferten Meldungen und Gründe abrufen.
 
 MCP-Lesezugriffe zeigen die zentrale Konfiguration und die Vererbung jedes VTherms; Diagnosen unterscheiden zentrale Einstellungen, effektive Werte, zentralen Modus und Heizkesselteilnahme gemäß den Leseberechtigungen.
 
