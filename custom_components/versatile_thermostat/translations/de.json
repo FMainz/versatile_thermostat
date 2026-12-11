@@ -103,7 +103,7 @@
       },
       "type": {
         "title": "Verknüpfte Entities",
-        "description": "Verknüpfte Entitie-Attribute{follow_underlying_note}",
+        "description": "Verknüpfte Entitie-Attribute",
         "data": {
           "underlying_entity_ids": "Zu steuernde Geräte",
           "heater_keep_alive": "Schaltintervall in Sekunden",
@@ -492,7 +492,7 @@
       },
       "type": {
         "title": "Zugehörige Entities - {name}",
-        "description": "Attribute der zugeordneten Entities{follow_underlying_note}",
+        "description": "Attribute der zugeordneten Entities",
         "data": {
           "underlying_entity_ids": "Die zu steuernden Geräte",
           "heater_keep_alive": "Keep-alive Schaltinterval in Sekunden",
@@ -1069,5 +1069,11 @@
       }
     }
   },
-  "exceptions": {}
+  "exceptions": {},
+  "issues": {
+    "auto_tpi_relearn": {
+      "title": "Auto TPI: Koeffizienten von {name} erneut lernen",
+      "description": "Das Auto-TPI-Lernen von {name} wurde verbessert. Die zuvor gelernten Koeffizienten (Kint {kint}, Kext {kext}) sind möglicherweise falsch, Kint oft deutlich zu niedrig. Starten Sie eine neue Lernsitzung über die Auto-TPI-Karte, das Equinox-Dashboard oder die Aktion `versatile_thermostat.set_auto_tpi_mode`. Die Sitzung beginnt erneut mit Kint 0.6. Diese Meldung verschwindet, wenn sie beginnt."
+    }
+  }
 }
