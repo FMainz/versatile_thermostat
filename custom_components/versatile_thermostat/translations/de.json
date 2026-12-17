@@ -40,7 +40,7 @@
         }
       },
       "lock": {
-        "title": "Verwaltung der Sperre",
+        "title": "Sperrenverwaltung",
         "description": "Die Sperrfunktion verhindert Änderungen an einem Thermostat über die Benutzeroberfläche oder Automatisierungen, während der Thermostat weiterhin funktioniert.",
         "data": {
           "use_lock_central_config": "Zentrale Sperrkonfiguration verwenden",
@@ -50,26 +50,26 @@
           "auto_relock_sec": "Automatische Wiederverriegelung"
         },
         "data_description": {
-          "use_lock_central_config": "Aktivieren für zentrale Sperrkonfiguration. Deaktivieren für sperrspezifische Konfiguration dieses VTherm",
-          "auto_relock_sec": "Verzögerung in Sekunden bevor nach dem Entsperren automatisch wieder verriegelt wird. 0 zum Deaktivieren. Standardwert ist 30 Sekunden."
+          "use_lock_central_config": "Aktivieren für zentrale Sperrkonfiguration. Deaktivieren für spezifische Sperrkonfiguration dieses VTherm",
+          "auto_relock_sec": "Verzögerung in Sekunden ehe nach dem Entsperren automatisch wieder verriegelt wird. 0 zum Deaktivieren. Standardwert ist 30 Sekunden."
         }
       },
       "main": {
-        "title": "Neues Versatile Thermostat",
-        "description": "Wichtigste notwendige Eigenschaften",
+        "title": "Neues Versatile Thermostat hinzufügen",
+        "description": "Grundlegende Eigenschaften",
         "data": {
           "name": "Name",
           "thermostat_type": "Thermostattyp",
-          "temperature_sensor_entity_id": "Raumtemperatursensor",
+          "temperature_sensor_entity_id": "Raumtemperatur",
           "last_seen_temperature_sensor_entity_id": "Letzte Sichtung des Temperatursensors",
-          "external_temperature_sensor_entity_id": "Außentemperatursensors",
+          "external_temperature_sensor_entity_id": "Außentemperatur",
           "cycle_min": "Zyklusdauer (Minuten)",
           "temp_min": "Zulässige Mindesttemperatur",
           "temp_max": "Zulässige Höchsttemperatur",
           "step_temperature": "Temperaturschritte",
           "device_power": "Geräteleistung",
           "power_unit": "Leistungseinheit (für Geräteleistung)",
-          "use_central_mode": "Kontrolle durch zentrale Stelle zulassen (zentrale Konfiguration erforderlich). Aktivieren, um die Steuerung des VTherm mit den ausgewählten Zentralmodus-Entities zu aktivieren.",
+          "use_central_mode": "Kontrolle durch zentrale Stelle zulassen (zentrale Konfiguration erforderlich). Aktivieren, um die Steuerung des VTherm mit den ausgewählten Zentralmodus-Eigenschaften zu benutzen.",
           "use_main_central_config": "Zusätzliche zentrale Konfiguration verwenden. Anwählen, wenn eine zusätzliche zentrale Konfiguration verwendet werden soll (Außentemperatur, Min, Max, Stufe, ...).",
           "used_by_controls_central_boiler": "Zentralheizung verwenden. Wenn angewählt, steuert dieses VTherm den zentralen Heizkessel."
         },
@@ -114,8 +114,8 @@
           "auto_regulation_dtemp": "Regelungsschwelle",
           "auto_regulation_periode_min": "Mindestzeitraum Regelung",
           "opening_threshold_degree": "Öffnungsschwelle",
-          "min_opening_degrees": "Minimaler Öffnungsweite",
-          "max_opening_degrees": "Maximale Öffnungsweite",
+          "min_opening_degrees": "Minimaler Öffnung",
+          "max_opening_degrees": "Maximale Öffnung",
           "max_closing_degree": "Maximale Schließweite",
           "auto_regulation_use_device_temp": "Interne Bezugstemperatur ausgleichen",
           "inverse_switch_command": "Umgekehrter Schalterbefehl",
@@ -126,21 +126,21 @@
           "vswitch_off_command": "Ausschaltbefehl (optional)"
         },
         "data_description": {
-          "underlying_entity_ids": "Liste der von diesem VTherm gesteuerten Geräte",
-          "heater_keep_alive": "Aktualisierungsintervall des Schalters in Sekunden. Leer lassen zum Deaktivieren. Nur für Schalter verwenden, wenn erforderlich",
-          "proportional_function": "Zu verwendender Algorithmus (andere Algorithmen können als {plugins_link} installiert werden)",
+          "underlying_entity_ids": "Die zu steuernden Geräte - 1 ist erforderlich",
+          "heater_keep_alive": "Optionales Aktualisierungsintervall für den Schaltzustand der Heizung. Bei Nichtbenutzung leer lassen.",
+          "proportional_function": "Zu verwendender Algorithmus (weitere Algorithmen können als {plugins_link} installiert werden)",
           "ac_mode": "Klimaanlage-Modus (AC)",
-          "sync_device_internal_temp": "Die Innentemperatur der verknüpften Geräte mit der von VTherm gemessenen Temperatur synchronisieren",
-          "auto_regulation_mode": "Selbstregulierung durch VTherm verwenden",
-          "auto_regulation_dtemp": "Schwellenwert in ° (oder % bei Ventilen), unterhalb dessen die Regelung nicht aktiviert wird",
-          "auto_regulation_periode_min": "Dauer in Minuten zwischen zwei Regelungsaktualisierungen",
-          "opening_threshold_degree": "Öffnungsschwelle des Ventils, unterhalb derer das Ventil als geschlossen gilt (und dann 'max_closing_degree' gilt)",
-          "min_opening_degrees": "Eine kommaseparierte Liste der Mindestöffnung. Standardwert ist 0. Beispiel: 20, 25, 30",
-          "max_opening_degrees": "Maximaler Öffnungsgrad für jedes zugeordnete Gerät, durch Kommas getrennt. Standardwert 100. Das Ventil öffnet sich niemals über diesen Wert hinaus. Beispiel: 80, 85, 90",
+          "sync_device_internal_temp": "Innentemperatur des verknüpften Gerätes mit der von VTherm gemessenen Temperatur synchronisieren (zum konfigurieren den neuen Menüpunkt 'Gerätetemperatur synchronisieren' ausfüllen",
+          "auto_regulation_mode": "Automatische Anpassung der Zieltemperatur",
+          "auto_regulation_dtemp": "Schwellenwert in ° (oder % bei Ventilen), unterhalb dessen die Regelung inaktiviert bleibt",
+          "auto_regulation_periode_min": "Zeitspanne in Minuten zwischen zwei Regelungsaktualisierungen",
+          "opening_threshold_degree": "Ventilöffnungswert, unterhalb dessen das Ventil als geschlossen gilt (ab dann gilt 'max_closing_degree')",
+          "min_opening_degrees": "Eine kommaseparierte Liste der Mindestöffnungweite von jedem zugeordnetem Gerät. Standardwert ist 0. Beispiel: 20, 25, 30",
+          "max_opening_degrees": "Maximale Öffnungsweite. Das Ventil öffnet nie über diesen Wert hinaus.",
           "max_closing_degree": "Maximale Schließung. Das Ventil wird niemals über diesen Wert hinaus geschlossen. Zum vollständigen Schliessen auf 100 einstellen.",
-          "auto_regulation_use_device_temp": "Geräteinnentemperatur ausgleichen, zur Selbstregulierungsbeschleunigung (in den meisten Fällen nicht erforderlich)",
-          "inverse_switch_command": "Schaltersteuerung umkehren für Installationen mit Pilotdraht und Diode.",
-          "auto_fan_mode": "Automatisch Belüftung bei großen Abweichungen",
+          "auto_regulation_use_device_temp": "Geräteinnentemperatur ausgleichen, zur Beschleunigung der Selbstregulierung (meistens nicht erforderlich)",
+          "inverse_switch_command": "Schaltersteuerung umkehren für Installationen mit Steuerdraht und Diode.",
+          "auto_fan_mode": "Lüfter automatisch einschalten, wenn ein hoher Heiz- oder Kühlbedarf besteht",
           "on_command_text": "Für verknüpfte Geräte des Typs `select` oder `climate` müssen die Befehle angepasst werden."
         }
       },
@@ -152,9 +152,9 @@
           "tpi_coef_ext": "coef_ext",
           "tpi_threshold_low": "TPI unterer Schwellwert",
           "tpi_threshold_high": "TPI oberer Schwellwert",
+          "use_tpi_central_config": "Zentrale TPI-Konfiguration verwenden",
           "minimal_activation_delay": "Mindest**aktivierung**sverzögerung",
           "minimal_deactivation_delay": "Mindest**deaktivierung**sverzögerung",
-          "use_tpi_central_config": "Zentrale TPI-Konfiguration verwenden",
           "auto_tpi_mode": "Auto-TPI-Lernen aktivieren"
         },
         "data_description": {
@@ -162,46 +162,46 @@
           "tpi_coef_ext": "Zu verwendender Faktor für das externe Temperaturdelta",
           "tpi_threshold_low": "Schwellenwert in °, unter dem der TPI aktiviert wird. 0 bedeutet kein Schwellenwert.",
           "tpi_threshold_high": "Schwellenwert in °, über dem der TPI-Algorithmus deaktiviert wird. 0 bedeutet kein Schwellenwert.",
-          "use_tpi_central_config": "Aktivieren für zentrale TPI-Konfiguration. Bei deaktivierter Option, die Attribute eingeben um eine bestimmte TPI-Konfiguration zu verwenden",
-          "minimal_activation_delay": "Zeit in Sekunden, unterhalb derer das Gerät nicht aktiviert wird",
-          "minimal_deactivation_delay": "Zeit in Sekunden, nach der das Gerät in den Ruhezustand wechselt",
-          "auto_tpi_mode": "Automatisches Lernen der TPI-Koeffizienten aktivieren"
+          "use_tpi_central_config": "Aktivieren für zentrale TPI-Konfiguration. Wenn deaktiviert, kann eine eigene TPI-Konfiguration verwenden werden",
+          "minimal_activation_delay": "Verzögerungszeit in Sekunden, während der das Gerät nicht aktiviert wird",
+          "minimal_deactivation_delay": "Verzögerunszeit in Sekunden, ehe das Gerät in den Ruhezustand wechselt",
+          "auto_tpi_mode": "TPI-Lernsitzungen werden manuell gestartet. Bitte zuerst die Dokumentation lesen."
         }
       },
       "presets": {
-        "title": "Temperaturvoreinstellungen",
-        "description": "Zentralen Temperaturvoreinstellungen für dieses Thermostat aktivieren. Für eigene Voreinstellungen des Thermostats, diese Option deaktivieren.",
+        "title": "Voreinstellungen",
+        "description": "Zentrale Voreinstellungen für dieses Thermostat verwenden. Für eigene Voreinstellungen des Thermostats, diese Option deaktivieren.",
         "data": {
-          "use_presets_central_config": "Zentralen Temperaturvoreinstellungen verwenden"
+          "use_presets_central_config": "Zentralen Voreinstellungen verwenden"
         }
       },
       "window": {
         "title": "Fensteröffnung verwalten",
-        "description": "Heizkörper ausschalten, sobald Fenster offen ist. Entity-ID leer lassen, um die automatische Erkennung zu verwenden.",
+        "description": "Verwaltung geöffneter Fenster.\nMan kann außerdem anhand eines Temperaturabfalls eine automatische Erkennung geöffneter Fenster konfigurieren.",
         "data": {
           "window_sensor_entity_id": "Öffnungssensor (Entity-ID)",
-          "window_delay": "Auswertverzögerung beim Öffnen (Sekunden)",
-          "window_off_delay": "Auswertverzögerung beim Schliessen (Sekunden)",
-          "window_auto_open_threshold": "Obere Temperaturabfallschwelle für die automatische Erkennung (in °/Stunden)",
-          "window_auto_close_threshold": "Untere Temperaturabfallschwelle zum Beenden der automatischen Erkennung (in °/Stunden)",
+          "window_delay": "Verzögerung beim Öffnen (Sekunden)",
+          "window_off_delay": "Verzögerung beim Schliessen (Sekunden)",
+          "window_auto_open_threshold": "Temperaturabfallschwellwert für die automatische Erkennung geöffneter Fenster (in °/Stunden)",
+          "window_auto_close_threshold": "Temperaturanstiegschwellwert zum Beenden der automatischen Erkennung (in °/Stunden)",
           "window_auto_max_duration": "Maximale Dauer einer automatischen Abschaltung (in min)",
           "use_window_central_config": "Zentrale Fensteröffnungskonfiguration verwenden",
           "window_action": "Aktion"
         },
         "data_description": {
           "window_sensor_entity_id": "Leer lassen, wenn kein Fenstersensor verhanden ist und/oder die automatische Erkennung genutzt werden soll",
-          "window_delay": "Verzögerung in Sekunden, bis die Sensorerkennung 'Offen' berücksichtigt wird.",
-          "window_off_delay": "Verzögerung in Sekunden, bis die Sensorerkennung 'Geschlossen' berücksichtigt wird. Feld leer lassen, um gleiche Verzögerungszeit bei öffnen und schliessen zu verwenden.",
+          "window_delay": "Verzögerung in Sekunden, bis die Sensormeldung 'Offen' berücksichtigt wird.",
+          "window_off_delay": "Verzögerung in Sekunden, bis die Sensormeldung 'Geschlossen' berücksichtigt wird. Feld leer lassen, um gleiche Verzögerungszeit bei öffnen und schliessen zu verwenden.",
           "window_auto_open_threshold": "Empfohlener Wert: zwischen 3 und 10. Leer lassen, wenn die automatische Erkennung von offenen Fenstern nicht verwendet wird",
           "window_auto_close_threshold": "Empfohlener Wert: 0. Leer lassen, wenn die automatische Erkennung nicht verwendet wird.",
           "window_auto_max_duration": "Empfohlener Wert: 60 (eine Stunde). Leer lassen, wenn die automatische Erkennung nicht verwendet wird",
-          "use_window_central_config": "Bei aktivieren dieser Option wird die zentrale Fensterkonfiguration verwenden. Abwählen, um eine spezifische Konfiguration für Fensteröffnung bei diesem VTherm zu verwenden",
+          "use_window_central_config": "Wenn aktiviert, wird die zentrale Fensterkonfiguration verwendet. Abwählen, um eine eigene Konfiguration für Fensteröffnung bei diesem VTherm zu verwenden",
           "window_action": "Auszuführende Aktion, wenn das Fenster als offen erkannt wird"
         }
       },
       "motion": {
         "title": "Verwaltung Bewegungserkennung",
-        "description": "Die Voreinstellung passt sich automatisch an, wenn eine Bewegung erkannt wird.\n'Voreinstellung bei Bewegung' und 'Voreinstellung ohne Bewegung' müssen mit den zu verwendenden Voreinstellungen ausgewählt werden.",
+        "description": "Verwaltung von Bewegungssensoren. Die Voreinstellung kann je nach Bewegungserkennung automatisch umgeschaltet werden.\n'motion_preset' (Voreinstellung bei Bewegung) und 'no_motion_preset' (Voreinstellung ohne Bewegung) müssen mit den zu verwendenden Voreinstellungen ausgewählt werden.",
         "data": {
           "motion_sensor_entity_id": "Bewegungsmelder",
           "motion_delay": "Aktivierungsverzögerung",
@@ -211,61 +211,61 @@
           "use_motion_central_config": "Zentrale Bewegungskonfiguration verwenden"
         },
         "data_description": {
-          "motion_sensor_entity_id": "Bewegungsmelder Entity-ID",
-          "motion_delay": "Verzögerung vor Aktivierung der Bewegungserkennung (Sekunden)",
+          "motion_sensor_entity_id": "Entity-ID des Bewegungsmelders",
+          "motion_delay": "Verzögerung nach Bewegungserkennung (Sekunden)",
           "motion_off_delay": "Verzögerung bis zur Deaktivierung, wenn keine Bewegung erkannt wird (Sekunden)",
           "motion_preset": "Voreingestellung bei Erkennung einer Bewegung",
           "no_motion_preset": "Voreingestellung, die verwendet werden soll, wenn keine Bewegung erkannt wird",
-          "use_motion_central_config": "Aktivieren Sie diese Option, zur Verwendung der zentralen Bewegungskonfiguration. Nicht ankreuzen, um eine spezifische Bewegungskonfiguration für dieses VTherm zu verwenden."
+          "use_motion_central_config": "Aktivieren, zur Verwendung der zentralen Bewegungskonfiguration. Deaktivieren, für eine eigene Bewegungskonfiguration dieses VTherm."
         }
       },
       "power": {
         "title": "Powermanagement",
-        "description": "Attribute für das Powermanagement.\nWählen Sie W oder kW für die Leistung jedes VTherm sowie W, kW oder Automatisch für die zentrale Konfiguration.\nDie Werte werden intern normalisiert, daher können W und kW sicher gemischt werden.",
+        "description": "Werte für das Powermanagement.\nWählen Sie W oder kW für die Leistung jedes VTherm sowie W, kW oder Automatisch für die zentrale Konfiguration.\nDie Werte werden intern normalisiert, daher können W und kW problemlos gemischt werden.",
         "data": {
-          "power_sensor_entity_id": "Gesamtleistungssensor (Entity-ID)",
-          "max_power_sensor_entity_id": "Sensor für maximale Leistung (Entity-ID)",
-          "power_unit": "Zentrale Leistungseinheit",
-          "power_temp": "Temperatur bei Lastabwurf",
+          "power_sensor_entity_id": "Leistungssensor",
+          "max_power_sensor_entity_id": "Maximale Leistung",
+          "power_unit": "Gesamtleistungseinheit",
+          "power_temp": "Abkühltemperatur",
           "use_power_central_config": "Zentrales Powermanagement verwenden"
         },
         "data_description": {
-          "power_sensor_entity_id": "Entity-ID des Gesamtleistungssensors der Wohnung/des Hauses",
-          "max_power_sensor_entity_id": "Entity-ID des Maximalleistungssensors vor Lastabwurf",
-          "power_unit": "Wählen Sie die Leistungseinheit oder Automatisch, um sie automatisch vom Sensor zu erkennen",
-          "power_temp": "Zieltemperatur bei Leistungsreduzierung",
-          "use_power_central_config": "Aktivieren, zur Verwendung des zentralen Powermanagements. Deaktivieren, um eine spezifische Leistungskonfiguration für dieses VTherm zu verwenden."
+          "power_sensor_entity_id": "Entity-ID des Leistungssensors",
+          "max_power_sensor_entity_id": "Entity-ID des Maximalleistungssensors",
+          "power_unit": "Wählen Sie die Leistungseinheit oder Auto, um sie automatisch vom Sensor zu erkennen",
+          "power_temp": "Temperatur bei Lastabwurf",
+          "use_power_central_config": "Aktivieren, zur Verwendung des zentralen Powermanagements. Deaktivieren, für eine eigene Leistungskonfiguration dieses VTherm."
         }
       },
       "presence": {
         "title": "Verwaltung Anwesenheit",
-        "description": "Geben Sie einen Präsenzsensor (Status true, wenn jemand anwesend ist) und die bei Abwesenheit zu verwendenden Zieltemperaturen an.",
+        "description": "Werte für das Anwesenheitsmanagement.\nGib den Präsenzsensor deines Zuhauses (true, wenn jemand anwesend ist) und die zu verwendende Temperature an.",
         "data": {
           "presence_sensor_entity_id": "Anwesenheitssensor",
-          "use_presence_central_config": "Verwendung der zentralen Temperaturkonfiguration bei Abwesenheit. Abwählen, um spezifische Temperaturen zu verwenden."
+          "use_presence_central_config": "Verwendung der zentralen Konfiguration für Temperatur verwenden. Abwählen, um eigene Temperaturen zu verwenden."
         },
         "data_description": {
-          "presence_sensor_entity_id": "Entity-ID vom Anwesenheitssensor"
+          "presence_sensor_entity_id": "Entity-ID des Anwesenheitssensors"
         }
       },
       "advanced": {
-        "title": "Erweiterte Einstellungen",
-        "description": "Konfiguration der erweiterten Einstellungen. Belassen Sie die Standardwerte, wenn Sie nicht wissen, was Sie tun.\nDiese Einstellungen können zu Fehlfunktionen des Thermostats führen.",
+        "title": "Erweiterte Parameter",
+        "description": "Konfiguration erweiterter Parameter. Belassen Sie die Standardwerte, wenn Sie nicht wissen, was Sie tun.\nDiese Parameter können zu einer sehr schlechten Temperatur- oder mangelhaften Leistungsregelung führen.",
         "data": {
-          "safety_delay_min": "Maximale Zeitspanne zwischen zwei Temperaturmessungen",
-          "safety_min_on_percent": "Mindestprozentsatz der Leistung",
+          "safety_delay_min": "Sicherheitsverzögerung (in Minuten)",
+          "safety_min_on_percent": "Mindestprozentsatz der Leistung zur Aktivierung des Sicherheitsmodus",
           "safety_default_on_percent": "Prozentuale Leistungsaufnahme im Sicherheitsmodus",
-          "repair_incorrect_state": "Fehlerhafte Zustand reparieren",
+          "repair_incorrect_state": "Fehlerhaften Zustand beheben",
           "manual_override_duration_min": "Dauer der manuellen Übersteuerung (min)",
           "use_advanced_central_config": "Erweiterte zentrale Konfiguration verwenden"
         },
         "data_description": {
-          "safety_delay_min": "Maximal zulässige Zeitspanne in Minuten zwischen zwei Temperaturmessungen. Nach Ablauf dieser Zeitspanne schaltet der Thermostat in den Sicherheitsmodus.",
-          "safety_min_on_percent": "Mindestprozentsatz für die Heizleistung, unterhalb dessen die Sicherheitsvoreinstellung niemals aktiviert wird.",
+          "safety_delay_min": "Maximal zulässige Zeitspanne zwischen zwei Temperaturmessungen, in Minuten. Nach Ablauf dieser Zeitspanne schaltet der Thermostat in den Sicherheits-Aus-Modus.",
+          "safety_min_on_percent": "Mindestheizleistung zur Aktivierung der Sicherheitseinstellung, unterhalb dessen die Sicherheitsvoreinstellung niemals aktiviert wird.",
           "safety_default_on_percent": "Standardwert für den Heizungsprozentsatz im Sicherheitsmodus. 0 schaltet den Heizkörper im Sicherheitsmodus aus.",
-          "repair_incorrect_state": "Repariert automatisch den fehlerhaften Zustand der zugrunde liegenden Entitäten, wenn dieser erkannt wird. Die Funktion sendet den gewünschten Befehl erneut, wenn der Zustand des zugrunde liegenden Geräts nicht den erwarteten Zustand erfüllt.",
+          "repair_incorrect_state": "Repariert automatisch den fehlerhaften Zustand der verknüpften Entitäten, wenn dieser erkannt wird. Die Funktion sendet den gewünschten Befehl erneut, wenn der Zustand des verbundenen Geräts nicht den erwarteten Zustand erfüllt.",
           "manual_override_duration_min": "Nach einer manuellen Temperaturänderung kehrt das VTherm nach dieser Dauer (in Minuten) zur vorherigen Voreinstellung zurück. 0 deaktiviert die Funktion.",
-          "use_advanced_central_config": "Wenn aktiviert wird die zentrale erweiterte Konfiguration verwendet. Deaktivieren und Attribute eingeben um eine spezifische erweiterte Konfiguration zu verwenden."
+          "use_advanced_central_config": "Wenn aktiviert wird die zentrale erweiterte Konfiguration verwendet. Deaktivieren und Attribute eingeben um eine eigene erweiterte Konfiguration für dieses VTherm zu verwenden."
         }
       },
       "central_boiler": {
